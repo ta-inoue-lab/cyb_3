@@ -1,0 +1,32 @@
+/* 対話形式でチャットボットを作成する画面の専用スタイル（接頭辞 wz-）。編集画面のCSSとは独立している。 */
+.wz { box-sizing: border-box; min-height: 100%; width: 100%; max-width: 860px; margin: 0 auto; padding: 36px 24px 56px; background: #fff; color: #093353; }
+.wz-progress { margin: 0 0 14px; font-size: 12px; color: #566670; }
+.wz-says { display: flex; align-items: center; gap: 24px; margin: 0 0 30px; }
+.wz-kurumi { flex-shrink: 0; width: auto; height: 150px; }
+.wz-bubble { position: relative; flex: 1; margin: 0; padding: 22px 28px; background: #fff; border-radius: 28px; box-shadow: 0 4px 18px rgba(9, 51, 83, .16); color: #6f4700; font-size: 20px; line-height: 1.9; outline: none; }
+.wz-bubble::before { content: ''; position: absolute; left: -8px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: #fff; border-bottom-left-radius: 4px; transform: rotate(45deg); box-shadow: -3px 3px 6px rgba(9, 51, 83, .08); }
+.wz-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.wz-choices-many { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.wz-choice { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 14px 18px; text-align: left; background: #fff; border: 0; border-radius: 18px; box-shadow: 0 3px 12px rgba(9, 51, 83, .14); color: #093353; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.wz-choice:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(9, 51, 83, .22); }
+.wz-choice:active { transform: translateY(0); }
+.wz-choice:focus-visible { outline: 3px solid #093353; outline-offset: 3px; }
+.wz-choice-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.wz-choice-label { font-size: 16px; overflow-wrap: anywhere; }
+.wz-choice-desc { font-size: 12.5px; line-height: 1.6; color: #566670; overflow-wrap: anywhere; }
+.wz-swatch { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6), 0 1px 4px rgba(0, 0, 0, .25); }
+.wz-summary { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 24px; font-size: 14px; }
+.wz-summary li { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #ececec; }
+.wz-summary-key { flex-shrink: 0; width: 8em; color: #566670; }
+.wz-nav { display: flex; gap: 22px; margin-top: 34px; }
+.wz-link { padding: 4px 2px; background: none; border: 0; color: #566670; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.wz-link:hover { color: #093353; }
+.wz-link:focus-visible { outline: 3px solid #093353; outline-offset: 2px; }
+.wz-enter { animation: wz-in .3s ease-out both; }
+.wz[data-direction=back].wz-enter { animation-name: wz-in-back; }
+@keyframes wz-in { from { opacity: 0; transform: translateX(24px); } }
+@keyframes wz-in-back { from { opacity: 0; transform: translateX(-24px); } }
+@media (prefers-reduced-motion: reduce) { .wz-enter { animation: none; } .wz-choice { transition: none; } }
+@media (max-width: 640px) { .wz-says { flex-direction: column; align-items: flex-start; gap: 16px; } .wz-bubble::before { left: 32px; top: -8px; margin: 0; } .wz-kurumi { height: 110px; } .wz-bubble { font-size: 17px; } }
+/* 質問の文は操作できる部品ではない（スクリーンリーダーに読み上げさせるためにフォーカスを移すだけ）ため、フォーカスの枠は出さない */
+.wz .wz-bubble:focus, .wz .wz-bubble:focus-visible { outline: none; }

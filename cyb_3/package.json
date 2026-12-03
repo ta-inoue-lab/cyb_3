@@ -1,0 +1,10 @@
+{
+  "name": "kurumi-chatbot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Webサイト埋め込み用チャットボットをGUIで構築するChrome拡張機能",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

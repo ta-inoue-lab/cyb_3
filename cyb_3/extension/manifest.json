@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "くるみチャットボット",
+  "version": "0.1.0",
+  "description": "Webサイト埋め込み用チャットボットをGUIで構築し、設置用ソースを出力します。",
+  "minimum_chrome_version": "105",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "くるみチャットボットを開く",
+    "default_icon": {
+      "48": "images/icon.png",
+      "96": "images/icon.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "editor.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "icons": {
+    "48": "images/icon.png",
+    "96": "images/icon.png"
+  }
+}
